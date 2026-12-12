@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">AxManager</string>
+    <string name="app_name">AxManager A17</string>
     <string name="home_running">Running</string>
     <string name="notification_warn_miui">MIUI users may need to switch notification style to \"Android\" from \"Notification\" - \"Notification shade\" in system settings.</string>
     <string name="notification_warn_miui_2">Otherwise, you may not able to enter paring code from the notification.</string>
