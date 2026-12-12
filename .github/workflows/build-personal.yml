@@ -34,15 +34,12 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.14206865" "cmake;3.31.0+" > /dev/null || true
 
-      # The build signs with the "frb-project" config from local.properties. No real key
-      # is committed here: a throwaway keystore is generated per build, enough for a
-      # side-loaded personal APK (its signature does not need to match anything).
-      - name: Generate one-off signing keystore
+      # The build signs with the "frb-project" config from local.properties. The keystore is
+      # committed on this branch (an intentionally non-secret personal key): every build signs
+      # with the same key, so later builds can be installed as upgrades over earlier ones.
+      - name: Write local signing config
         run: |
-          keytool -genkeypair -v -keystore personal.keystore -storepass android \
-            -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
-            -validity 10000 -dname "CN=Axeron A17 Personal Build, OU=Build, O=Local, C=US"
-          echo "signing.storeFile=$GITHUB_WORKSPACE/personal.keystore" > local.properties
+          echo "signing.storeFile=$GITHUB_WORKSPACE/axeron-a17.keystore" > local.properties
           echo "signing.storePassword=android" >> local.properties
           echo "signing.keyAlias=androiddebugkey" >> local.properties
           echo "signing.keyPassword=android" >> local.properties
